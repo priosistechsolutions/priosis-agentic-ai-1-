@@ -1,0 +1,2 @@
+const e=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));let h=[];try{h=JSON.parse(localStorage.getItem("priosis_hist")||"[]")}catch(x){}
+document.getElementById("h").innerHTML=h.length?h.map(p=>'<div class="cd"><b>'+e(p.seo&&p.seo.titles?p.seo.titles[0]:"Production")+'</b> <span class="mut sm">'+e(p.t)+'</span><pre>'+e(p.scenes.slice(0,40).map((s,i)=>(i+1)+". "+s.narration).join("\n"))+'</pre><pre>'+e(p.seo?p.seo.caption+"\n\n"+p.seo.hashtags.join(" "):"")+'</pre></div>').join(""):'<p class="mut">Abhi kuch nahi hai.</p>';
